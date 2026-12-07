@@ -12,4 +12,4 @@ dependencies:
   - r-r.utils
   - r-devtools
   - r-remotes
-  post-deploy: "lncfinder.post-deploy.sh"
+
