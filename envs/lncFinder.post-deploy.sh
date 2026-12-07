@@ -1,4 +1,3 @@
-cat > envs/lncFinder.post-deploy.sh <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 
@@ -21,4 +20,3 @@ if (version != "1.1.6") {
     stop("Expected LncFinder version 1.1.6, found ", version)
 }
 '
-EOF
