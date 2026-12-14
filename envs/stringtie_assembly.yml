@@ -3,4 +3,5 @@ channels:
   - bioconda
   - conda-forge
 dependencies:
-  - stringtie=2.2.3
+  - stringtie=2.2
+  - htslib=1.24
