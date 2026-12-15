@@ -2,7 +2,7 @@ rule hisat2_index:
     input:
         fasta = config['reference']['fasta']
     output:
-        expand("data/index/hisat2/genome.{suffix}", suffix = ['1.ht2', '2.ht2', '3.ht2', '4.ht2', '5.ht2', '6.ht2', '7.ht2', '8.ht2'])
+        directory("data/index/hisat2")
     threads: 8
     log:
         "logs/hisat2/hisat2_index.log"
@@ -20,7 +20,7 @@ rule hisat2_index:
 
 rule hisat2_alignment:
     input:
-        index=expand("data/index/hisat2/genome.{suffix}", suffix = ['1.ht2', '2.ht2', '3.ht2', '4.ht2', '5.ht2', '6.ht2', '7.ht2', '8.ht2']),
+        index=rules.hisat2_index.output,
         R1 = "output/cutadapt/{id}_1.filt.fastq.gz",
         R2 = "output/cutadapt/{id}_2.filt.fastq.gz"
     output:
