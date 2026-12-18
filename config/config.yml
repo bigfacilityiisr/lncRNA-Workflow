@@ -18,6 +18,11 @@ annotation:
 # fastq-dump:
 #  n_reads: 100000
 
+feelnc:
+  minfrac_over: 0
+  monoex : -1
+  min_length : 200
+
 cutadapt:
   overlap: 5
   min_length: 30
