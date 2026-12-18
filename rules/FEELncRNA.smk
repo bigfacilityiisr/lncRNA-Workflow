@@ -18,7 +18,7 @@ rule FEELncRNA:
         export FEELNCPATH="$(pwd)/FEELnc-v.0.2.1"
         export PERL5LIB="${{FEELNCPATH}}/lib:${{CONDA_PREFIX}}/lib/perl5/site_perl/5.22.0:${{PERL5LIB:-}}"
 
-        perl -I FEELnc-v.0.2.1/lib FEELnc-v.0.2.1/scripts/FEELnc_filter.pl -i {input.gtf} -a {input.annotation} --monoex={params.monoex} -s {params.min_length} -p {params.threads} > {output.filtered_gtf} 2> {log}
+        perl -I FEELnc-v.0.2.1/lib FEELnc-v.0.2.1/scripts/FEELnc_filter.pl -i {input.gtf} -a {input.annotation} --monoex={params.monoex} --minfrac_over={params.minfrac_over} -s {params.min_length} -p {params.threads} > {output.filtered_gtf} 2> {log}
         cut -d ";" -f 2 {output.filtered_gtf} | \
         sed 's/ transcript_id //g' | \
         sed 's/"//g' | \
